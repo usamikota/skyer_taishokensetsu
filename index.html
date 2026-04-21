@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ドローン国家資格（2等）取得ガイド</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Hiragino Sans', 'Meiryo', sans-serif;
+      background: #f0f4f8;
+      color: #2d3748;
+      line-height: 1.7;
+    }
+
+    /* ヘッダー */
+    .hero {
+      background: linear-gradient(135deg, #1a365d 0%, #2b6cb0 100%);
+      color: white;
+      padding: 48px 24px;
+      text-align: center;
+    }
+    .hero .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 20px;
+      padding: 4px 16px;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero p {
+      font-size: 15px;
+      opacity: 0.85;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 32px 20px 60px;
+    }
+
+    /* セクションタイトル */
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 700;
+      color: #1a365d;
+      margin: 40px 0 20px;
+      padding-bottom: 10px;
+      border-bottom: 3px solid #2b6cb0;
+    }
+    .section-title .icon {
+      background: #2b6cb0;
+      color: white;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    /* コース比較カード */
+    .course-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 600px) { .course-grid { grid-template-columns: 1fr; } }
+
+    .course-card {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      border-top: 5px solid #e2e8f0;
+    }
+    .course-card.beginner { border-top-color: #48bb78; }
+    .course-card.expert { border-top-color: #ed8936; }
+
+    .course-card .course-label {
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .beginner .course-label { background: #c6f6d5; color: #276749; }
+    .expert .course-label { background: #feebc8; color: #9c4221; }
+
+    .course-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px dashed #e2e8f0;
+      font-size: 14px;
+    }
+    .spec-row:last-child { border-bottom: none; }
+    .spec-row .label { color: #718096; }
+    .spec-row .value { font-weight: 700; color: #2d3748; }
+
+    .price-big {
+      margin-top: 16px;
+      background: #f7fafc;
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+    }
+    .price-big .price-label { font-size: 12px; color: #718096; margin-bottom: 4px; }
+    .price-big .price-num { font-size: 26px; font-weight: 800; color: #2b6cb0; }
+    .price-big .price-sub { font-size: 11px; color: #a0aec0; margin-top: 2px; }
+
+    /* ステップフロー */
+    .flow-wrap {
+      background: white;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+
+    .flow-step {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 8px;
+      position: relative;
+    }
+    .flow-step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 19px;
+      top: 44px;
+      width: 2px;
+      height: calc(100% - 8px);
+      background: #bee3f8;
+    }
+
+    .step-num {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #2b6cb0;
+      color: white;
+      font-weight: 800;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      z-index: 1;
+    }
+    .step-num.green { background: #48bb78; }
+    .step-num.orange { background: #ed8936; }
+    .step-num.gray { background: #a0aec0; }
+
+    .step-body {
+      padding: 8px 0 20px;
+      flex: 1;
+    }
+    .step-body h4 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .step-body p {
+      font-size: 13px;
+      color: #718096;
+      margin-bottom: 4px;
+    }
+    .step-tag {
+      display: inline-block;
+      background: #ebf8ff;
+      color: #2b6cb0;
+      border: 1px solid #bee3f8;
+      border-radius: 6px;
+      padding: 2px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-right: 6px;
+    }
+    .step-tag.green { background: #f0fff4; color: #276749; border-color: #c6f6d5; }
+    .step-tag.orange { background: #fffaf0; color: #9c4221; border-color: #feebc8; }
+
+    .step-note {
+      margin-top: 6px;
+      background: #fffbeb;
+      border-left: 3px solid #f6ad55;
+      border-radius: 0 6px 6px 0;
+      padding: 6px 10px;
+      font-size: 12px;
+      color: #744210;
+    }
+
+    /* 費用内訳テーブル */
+    .cost-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      font-size: 14px;
+    }
+    .cost-table th {
+      background: #2b6cb0;
+      color: white;
+      padding: 12px 16px;
+      text-align: left;
+      font-weight: 700;
+    }
+    .cost-table th:last-child,
+    .cost-table td:last-child { text-align: right; }
+    .cost-table td {
+      padding: 11px 16px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .cost-table tr:last-child td { border-bottom: none; }
+    .cost-table tr:nth-child(even) td { background: #f7fafc; }
+    .cost-table .total-row td {
+      background: #ebf8ff !important;
+      font-weight: 800;
+      color: #2b6cb0;
+      font-size: 15px;
+    }
+    .cost-table .section-row td {
+      background: #f0fff4 !important;
+      font-weight: 700;
+      color: #276749;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* CBT会場 */
+    .venue-box {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+    .venue-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .venue-step {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .venue-step .v-num {
+      background: #2b6cb0;
+      color: white;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .venue-step .v-text { font-size: 14px; }
+    .venue-step .v-text strong { display: block; margin-bottom: 2px; }
+    .venue-step .v-text span { color: #718096; font-size: 13px; }
+
+    .info-box {
+      margin-top: 20px;
+      background: #ebf8ff;
+      border: 1px solid #bee3f8;
+      border-radius: 10px;
+      padding: 16px 20px;
+      font-size: 14px;
+    }
+    .info-box .info-title {
+      font-weight: 700;
+      color: #2b6cb0;
+      margin-bottom: 8px;
+      font-size: 15px;
+    }
+    .info-box ul { padding-left: 18px; }
+    .info-box li { margin-bottom: 4px; color: #2d3748; }
+
+    /* リスク */
+    .risk-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 600px) { .risk-grid { grid-template-columns: 1fr; } }
+
+    .risk-card {
+      background: white;
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+      border-left: 4px solid #fc8181;
+    }
+    .risk-card.yellow { border-left-color: #f6ad55; }
+    .risk-card.blue { border-left-color: #63b3ed; }
+    .risk-card h4 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #2d3748;
+    }
+    .risk-card p {
+      font-size: 13px;
+      color: #718096;
+      margin-bottom: 8px;
+    }
+    .risk-tip {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      background: #f7fafc;
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 12px;
+      color: #4a5568;
+    }
+    .risk-tip::before { content: '💡'; flex-shrink: 0; }
+
+    /* フッター */
+    footer {
+      text-align: center;
+      padding: 32px 20px;
+      background: #1a365d;
+      color: rgba(255,255,255,0.7);
+      font-size: 12px;
+      margin-top: 20px;
+    }
+    footer strong { color: white; font-size: 14px; display: block; margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="badge">国土交通省 登録講習機関</div>
+  <h1>ドローン国家資格（2等）取得ガイド</h1>
+  <p>取得の流れ・費用・注意点をわかりやすくご説明します</p>
+</div>
+
+<div class="container">
+
+  <!-- ① コース選択 -->
+  <div class="section-title">
+    <div class="icon">1</div>
+    あなたはどちらのコース？
+  </div>
+
+  <div class="course-grid">
+    <div class="course-card beginner">
+      <span class="course-label">初学者コース</span>
+      <h3>ドローン初めての方</h3>
+      <div class="spec-row">
+        <span class="label">学科講習</span>
+        <span class="value">10時間以上</span>
+      </div>
+      <div class="spec-row">
+        <span class="label">実技講習</span>
+        <span class="value">10時間以上</span>
+      </div>
+      <div class="spec-row">
+        <span class="label">講習日数目安</span>
+        <span class="value">3〜4日間</span>
+      </div>
+      <div class="spec-row">
+        <span class="label">証明書取得まで</span>
+        <span class="value">約4〜6週間</span>
+      </div>
+      <div class="price-big">
+        <div class="price-label">受講料（税込）</div>
+        <div class="price-num">350,000円</div>
+        <div class="price-sub">＋公的費用 17,000円（別途）</div>
+      </div>
+    </div>
+
+    <div class="course-card expert">
+      <span class="course-label">経験者コース</span>
+      <h3>飛行経験のある方</h3>
+      <div class="spec-row">
+        <span class="label">学科講習</span>
+        <span class="value">4時間以上</span>
+      </div>
+      <div class="spec-row">
+        <span class="label">実技講習</span>
+        <span class="value">2時間以上</span>
+      </div>
+      <div class="spec-row">
+        <span class="label">講習日数目安</span>
+        <span class="value">1日</span>
+      </div>
+      <div class="spec-row">
+        <span class="label">証明書取得まで</span>
+        <span class="value">約2〜4週間</span>
+      </div>
+      <div class="price-big">
+        <div class="price-label">受講料（税込）</div>
+        <div class="price-num">200,000円</div>
+        <div class="price-sub">＋公的費用 17,000円（別途）</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ② 取得の流れ -->
+  <div class="section-title">
+    <div class="icon">2</div>
+    資格取得の全体の流れ
+  </div>
+
+  <div class="flow-wrap">
+    <div class="flow-step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h4>スクールで講習を受ける</h4>
+        <p>学科（法令・気象・機体の知識）＋実技（操縦練習）を受講します。</p>
+        <span class="step-tag green">初学者：3〜4日</span>
+        <span class="step-tag orange">経験者：1日</span>
+      </div>
+    </div>
+
+    <div class="flow-step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h4>スクール内で修了審査（実技）を受ける</h4>
+        <p>スクール内の審査員による飛行テスト。合格すると<strong>国家試験の実技が免除</strong>になります。</p>
+        <div class="step-note">⚠ 不合格の場合は再審査（別途1〜3万円程度）が必要です</div>
+      </div>
+    </div>
+
+    <div class="flow-step">
+      <div class="step-num green">3</div>
+      <div class="step-body">
+        <h4>学科試験（CBT）を受ける ← 別日・別会場</h4>
+        <p>指定試験機関「ClassNK（日本海事協会）」が管理するパソコン試験です。<br>
+        山形県内の<strong>プロメトリック試験会場</strong>で受験できます（要予約）。</p>
+        <span class="step-tag">受験料：8,800円</span>
+        <div class="step-note">⚠ 修了審査合格後、できるだけ早く予約を！混雑期は数週間待ちになります</div>
+      </div>
+    </div>
+
+    <div class="flow-step">
+      <div class="step-num green">4</div>
+      <div class="step-body">
+        <h4>身体検査を受ける</h4>
+        <p>視力・色覚・聴力などの確認。書類提出での受検が可能（運転免許証など）。</p>
+        <span class="step-tag">書類受検：5,200円</span>
+      </div>
+    </div>
+
+    <div class="flow-step">
+      <div class="step-num gray">5</div>
+      <div class="step-body">
+        <h4>技能証明書を申請する（DIPS2.0）</h4>
+        <p>国土交通省のオンラインシステムで申請手続きを行います。</p>
+        <span class="step-tag">申請料：3,000円</span>
+      </div>
+    </div>
+
+    <div class="flow-step">
+      <div class="step-num">6</div>
+      <div class="step-body">
+        <h4>🎉 技能証明書が届く（取得完了！）</h4>
+        <p>申請から<strong>2〜4週間</strong>で郵送されます。</p>
+        <div class="step-note">⚠ 証明書の<strong>有効期限は3年</strong>です。更新手続きをお忘れなく</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ③ 費用内訳 -->
+  <div class="section-title">
+    <div class="icon">3</div>
+    費用の詳細内訳
+  </div>
+
+  <table class="cost-table">
+    <thead>
+      <tr>
+        <th>項目</th>
+        <th>内容</th>
+        <th>金額</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="section-row">
+        <td colspan="3">● スクール講習費用</td>
+      </tr>
+      <tr>
+        <td>講習費用（初学者）</td>
+        <td>学科＋実技＋修了審査</td>
+        <td>350,000円</td>
+      </tr>
+      <tr>
+        <td>講習費用（経験者）</td>
+        <td>学科＋実技＋修了審査</td>
+        <td>200,000円</td>
+      </tr>
+      <tr class="section-row">
+        <td colspan="3">● 公的費用（全員共通・固定）</td>
+      </tr>
+      <tr>
+        <td>学科試験（CBT）</td>
+        <td>指定試験機関にて受験</td>
+        <td>8,800円</td>
+      </tr>
+      <tr>
+        <td>身体検査</td>
+        <td>書類受検の場合</td>
+        <td>5,200円</td>
+      </tr>
+      <tr>
+        <td>技能証明書申請</td>
+        <td>DIPS2.0 オンライン手続き</td>
+        <td>3,000円</td>
+      </tr>
+      <tr>
+        <td>公的費用 小計</td>
+        <td></td>
+        <td><strong>17,000円</strong></td>
+      </tr>
+      <tr class="total-row">
+        <td>合計（初学者）</td>
+        <td>講習費用＋公的費用</td>
+        <td>367,000円</td>
+      </tr>
+      <tr class="total-row">
+        <td>合計（経験者）</td>
+        <td>講習費用＋公的費用</td>
+        <td>217,000円</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ④ CBT山形 -->
+  <div class="section-title">
+    <div class="icon">4</div>
+    山形でのCBT学科試験の受け方
+  </div>
+
+  <div class="venue-box">
+    <div class="venue-steps">
+      <div class="venue-step">
+        <div class="v-num">1</div>
+        <div class="v-text">
+          <strong>DIPS2.0 で「受験申請者番号」を取得</strong>
+          <span>国土交通省のシステムでアカウントを作成し、受験者番号を取得します。</span>
+        </div>
+      </div>
+      <div class="venue-step">
+        <div class="v-num">2</div>
+        <div class="v-text">
+          <strong>ClassNK の試験案内サイトで試験申請</strong>
+          <span>ua-remote-pilot-exam.com にアクセスし、受験者登録をします。</span>
+        </div>
+      </div>
+      <div class="venue-step">
+        <div class="v-num">3</div>
+        <div class="v-text">
+          <strong>プロメトリックで山形の会場・日程を予約</strong>
+          <span>プロメトリックのサイトで「山形県」の会場を検索して予約します。試験日の3営業日前まで予約可能。</span>
+        </div>
+      </div>
+      <div class="venue-step">
+        <div class="v-num">4</div>
+        <div class="v-text">
+          <strong>受験料 8,800円 をオンライン決済</strong>
+          <span>クレジットカードまたはコンビニ払いが利用できます。</span>
+        </div>
+      </div>
+      <div class="venue-step">
+        <div class="v-num">5</div>
+        <div class="v-text">
+          <strong>会場でCBT受験（約30分）</strong>
+          <span>写真付き身分証明書を持参してください。試験結果は7営業日以内にメールで届きます。</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <div class="info-title">📍 山形県の試験会場について</div>
+      <ul>
+        <li>プロメトリックの全国160都市以上に会場があり、<strong>山形県内での受験が可能</strong>です</li>
+        <li>具体的な会場は予約時に公式サイトで確認してください</li>
+        <li>混雑する場合は<strong>仙台市内の会場</strong>も選択肢になります（約1時間）</li>
+        <li>予約は試験60日前から可能です（早めの予約を推奨）</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ⑤ リスクと注意点 -->
+  <div class="section-title">
+    <div class="icon">5</div>
+    知っておきたいリスクと注意点
+  </div>
+
+  <div class="risk-grid">
+    <div class="risk-card">
+      <h4>📝 学科試験が不合格だった場合</h4>
+      <p>再受験は1週間後以降で、再受験料（8,800円）が必要です。</p>
+      <div class="risk-tip">スクールの模擬試験・テキストでしっかり対策しましょう</div>
+    </div>
+
+    <div class="risk-card">
+      <h4>🚁 修了審査が不合格だった場合</h4>
+      <p>スクール内での再審査となり、別途費用（1〜3万円程度）が発生します。</p>
+      <div class="risk-tip">練習時間を十分に確保することが合格への近道です</div>
+    </div>
+
+    <div class="risk-card yellow">
+      <h4>👁 身体検査で不適合の場合</h4>
+      <p>視力・色覚・聴力等の基準があります（2等は比較的緩やか）。</p>
+      <div class="risk-tip">眼鏡・コンタクト使用者も受験可能です。不安な方は事前に確認を</div>
+    </div>
+
+    <div class="risk-card blue">
+      <h4>📅 CBT会場の予約混雑</h4>
+      <p>春・秋の繁忙期は数週間先まで予約が埋まることがあります。</p>
+      <div class="risk-tip">修了審査合格後、すぐに予約手続きを行いましょう</div>
+    </div>
+
+    <div class="risk-card blue">
+      <h4>🔄 3年ごとの更新が必要</h4>
+      <p>技能証明書の有効期限は3年です。期限切れになると無効になります。</p>
+      <div class="risk-tip">更新講習＋更新申請が必要です。カレンダーに記録しておきましょう</div>
+    </div>
+  </div>
+
+  <!-- まとめ -->
+  <div style="margin-top:40px; background:linear-gradient(135deg,#1a365d,#2b6cb0); border-radius:16px; padding:28px; color:white;">
+    <div style="font-size:18px; font-weight:700; margin-bottom:20px; text-align:center;">📋 まとめ</div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+      <div style="background:rgba(255,255,255,0.1); border-radius:10px; padding:16px;">
+        <div style="font-size:13px; opacity:0.8; margin-bottom:6px;">初学者コース</div>
+        <div style="font-size:15px; font-weight:700;">講習：3〜4日間</div>
+        <div style="font-size:15px; font-weight:700;">費用：367,000円（公的費用込み）</div>
+        <div style="font-size:15px; font-weight:700;">取得まで：約4〜6週間</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.1); border-radius:10px; padding:16px;">
+        <div style="font-size:13px; opacity:0.8; margin-bottom:6px;">経験者コース</div>
+        <div style="font-size:15px; font-weight:700;">講習：1日</div>
+        <div style="font-size:15px; font-weight:700;">費用：217,000円（公的費用込み）</div>
+        <div style="font-size:15px; font-weight:700;">取得まで：約2〜4週間</div>
+      </div>
+    </div>
+    <div style="margin-top:16px; background:rgba(255,255,255,0.15); border-radius:10px; padding:14px; font-size:13px; text-align:center; opacity:0.9;">
+      ※ スクール講習修了 → CBT学科試験 → 身体検査 → 申請 → 証明書交付　の順番です<br>
+      「スクールで全部終わり」ではなく、<strong>CBT受験が別途必要</strong>な点にご注意ください
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <strong>ドローン国家資格（2等）取得ガイド</strong>
+  株式会社Skyer / KDDIスマートドローンアカデミー<br>
+  最新情報は各機関の公式サイトをご確認ください。<br>
+  ※ 国土交通省 / ClassNK（一般財団法人日本海事協会）/ プロメトリック株式会社
+</footer>
+
+</body>
+</html>
